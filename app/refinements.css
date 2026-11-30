@@ -9,3 +9,14 @@
 .stats-row>div{background:linear-gradient(145deg,#173a24,#112c1c);border-color:#42664a;color:#b8f34f}.stats-row>div>svg,.stats-row>div>i{display:block;margin:0 auto}.stats-row span{color:#c1d1c3}
 .flow-card>span{color:#b8f34f}.flow-card.insight,.flow-card.next{border-color:#4d744e}.flow-card.insight strong{color:#dfff9e}
 .profile-tags span{background:#173722;border-color:#42664a;color:#edf7e9}.profile-progress{background:linear-gradient(145deg,#173a24,#102a1b);border:1px solid #42664a;border-radius:16px;padding:14px;color:#f7fbf2}.profile-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center}.profile-progress span,.profile-progress small{font-size:8px;color:#c1d1c3}.profile-progress b{font-size:10px;color:#dfff9e}.progress-track{height:7px;background:#2a4932;border-radius:99px;overflow:hidden;margin:11px 0 8px}.progress-track i{display:block;width:66.7%;height:100%;background:linear-gradient(90deg,#84c62c,#c3f65c);border-radius:inherit;box-shadow:0 0 12px #b8f34f55}.group-row+.group-row{margin-top:8px}
+
+/* High-contrast text on Profile's light surfaces */
+.profile-hero{color:#17331d}
+.profile-hero h2{color:#17331d;text-shadow:none}
+.profile-hero p{color:#516b54}
+.profile-hero p svg{color:#456447}
+.profile-hero>div>span{color:#4f7f20}
+.profile-hero button{color:#315f20;background:#fff}
+.badge-row div{background:#f1f6e9;color:#315f20;border:1px solid #dce8ce}
+.badge-row b{color:#17331d;font-weight:800}
+.badge-row svg{color:#3f6f25}
