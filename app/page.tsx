@@ -13,10 +13,10 @@ const nav = [
 ] as const;
 
 const players = [
-  { name: "Minh Anh", level: "Intermediate", dupr: null, time: "Tuesday, 6–8 PM", preference: "Doubles · Social competitive", tone: "#F6C453" },
-  { name: "Quang Huy", level: "Advanced", dupr: null, time: "Saturday, 8–11 AM", preference: "Singles · Fast-paced", tone: "#68C6A3" },
-  { name: "Linh Chi", level: "Beginner", dupr: null, time: "Wednesday, 5–7 PM", preference: "Doubles · Learning", tone: "#F49B87" },
-  { name: "Bao Tran", level: "Intermediate", dupr: null, time: "Thursday, 6–8 PM", preference: "Doubles · Balanced", tone: "#8B9BD6" },
+  { name: "Minh Anh", level: "Intermediate", dupr: "3.35", time: "Tuesday & Thursday · 6–8 PM", preference: "Doubles · Social competitive", tone: "#F6C453" },
+  { name: "Quang Huy", level: "Intermediate", dupr: "3.45", time: "Tuesday & Thursday · 6–8 PM", preference: "Singles · Fast-paced", tone: "#68C6A3" },
+  { name: "Linh Chi", level: "Intermediate", dupr: "3.30", time: "Tuesday & Thursday · 6–8 PM", preference: "Doubles · Learning", tone: "#F49B87" },
+  { name: "Bao Tran", level: "Intermediate", dupr: "3.40", time: "Tuesday & Thursday · 6–8 PM", preference: "Doubles · Balanced", tone: "#8B9BD6" },
 ];
 
 const coaches = [
@@ -122,11 +122,11 @@ function PartnerPage({ mode, search, setSearch, level, setLevel, availability, s
     <SectionTitle eyebrow={`${shown.length} PLAYERS NEARBY`} title="Player directory" />
     <div className="stack">{shown.map(p => <PlayerCard key={p.name} p={p} action="Connect" view={() => openDialog({ title: p.name, body: `${p.level} player · ${p.preference}. Available ${p.time}. This is sample profile data for the prototype.` })} act={() => act(`Connection request sent to ${p.name}`)} />)}</div>
   </> : <>
-    <div className="info-strip"><Icon name="sparkles" /><div><b>Smart matches for you</b><p>Based on Intermediate level + evening availability.</p></div></div>
+    <div className="info-strip"><Icon name="sparkles" /><div><b>Smart matches for you</b><p>Intermediate level · comparable DUPR · overlapping evening availability.</p></div></div>
     <SectionTitle eyebrow="TOP COMPATIBILITY" title="Players who fit your game" action="Refresh" />
     <div className="stack">{shown.slice(0, 3).map(p => <PlayerCard key={p.name} p={p} action="Join Match" match view={() => openDialog({ title: p.name, body: `${p.level} · ${p.preference}. Your overlapping availability is ${p.time}. Skill and schedule compatibility are shown without fabricated match percentages.` })} act={() => openDialog({ title: "Match details", body: `${p.name} (${p.level}) · Thursday, 6:30 PM · PICK! Thao Dien · 6/8 slots. Court fees are shared and paid separately.`, confirm: "Confirm Join Match" })} />)}</div>
     <button className="secondary wide" onClick={() => { setLevel("All levels"); setAvailability("Any time"); act("Additional compatible suggestions loaded"); }}>See More Options</button>
-    <div className="matching-note"><Icon name="shield-check" size={16} /><span>Suggestions use stated skill level and schedule compatibility only. DUPR is shown only when a player provides it.</span></div>
+    <div className="matching-note"><Icon name="shield-check" size={16} /><span>Matched by similar skill level, comparable DUPR rating, and overlapping playing schedule.</span></div>
     <div className="basic-access"><Icon name="search" /><div><b>Find a Specific Player</b><p>Search the full player directory by name.</p></div><button onClick={() => setSearch("Minh")}>Search</button></div>
   </>}</>;
 }
